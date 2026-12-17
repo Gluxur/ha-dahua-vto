@@ -18,7 +18,7 @@ from .coordinator import DahuaVTOCoordinator
 
 type DahuaVTOConfigEntry = ConfigEntry[DahuaVTOCoordinator]
 
-PLATFORMS: list[Platform] = [Platform.SENSOR]
+PLATFORMS: list[Platform] = [Platform.SENSOR, Platform.EVENT]
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
 
