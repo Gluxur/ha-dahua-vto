@@ -1,0 +1,19 @@
+[project]
+name = "ha-dahua-vto"
+version = "2.0.0"
+description = "Dahua VTO intercom integration for Home Assistant (DHIP, local push)"
+requires-python = ">=3.14.2,<3.15"
+license = "GPL-3.0-only"
+
+[dependency-groups]
+dev = [
+    "pytest-homeassistant-custom-component==0.13.375",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]

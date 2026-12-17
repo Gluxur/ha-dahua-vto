@@ -1,0 +1,10 @@
+ha-dahua-vto
+Copyright (C) 2026 Gluxur
+
+This project is a derivative work of DahuaVTO by myhomeiot
+(https://github.com/myhomeiot/DahuaVTO), licensed under the
+GNU General Public License v3.0. The DHIP protocol client is based on
+its sensor.py (version 1.0.9).
+
+This program is distributed under the GNU General Public License v3.0;
+see the LICENSE file.
