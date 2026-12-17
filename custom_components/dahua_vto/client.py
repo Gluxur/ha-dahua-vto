@@ -135,6 +135,8 @@ class DahuaVTOClient:
                     lambda: _DHIPProtocol(self), self.host, self.port
                 )
         except (OSError, TimeoutError) as err:
+            self._protocol = None
+            self._closed.set_result(None)
             raise DahuaConnectionError(
                 f"Cannot connect to {self.host}:{self.port}: {err}"
             ) from err

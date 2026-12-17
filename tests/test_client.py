@@ -264,3 +264,16 @@ async def test_close_is_idempotent(fake_vto):
     await client.async_close()
     await client.async_close()
     assert not client.connected
+
+
+async def test_close_after_refused_connection_returns(socket_enabled):
+    sock = socket.socket()
+    sock.bind(("127.0.0.1", 0))
+    port = sock.getsockname()[1]
+    sock.close()
+    client = DahuaVTOClient("127.0.0.1", port, "a", "b", on_event=lambda e: None)
+    with pytest.raises(DahuaConnectionError):
+        await client.async_connect()
+    async with asyncio.timeout(1):
+        await client.async_close()
+        await client.async_wait_closed()
