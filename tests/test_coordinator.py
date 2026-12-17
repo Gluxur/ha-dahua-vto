@@ -162,3 +162,24 @@ async def test_stop_closes_connection(hass: HomeAssistant, fake_vto):
     assert not coordinator.connected
     await asyncio.sleep(1.5)
     assert fake_vto.connections == 1
+
+
+async def test_reconnect_survives_unexpected_error(hass: HomeAssistant, fake_vto):
+    entry = make_entry(hass, fake_vto)
+    coordinator = DahuaVTOCoordinator(hass, entry)
+    await coordinator.async_start()
+    try:
+        real_connect = coordinator._async_connect
+        calls = []
+
+        async def flaky():
+            calls.append(1)
+            if len(calls) == 1:
+                raise RuntimeError("unexpected")
+            await real_connect()
+
+        coordinator._async_connect = flaky
+        fake_vto.drop_connections()
+        await wait_for(lambda: len(calls) >= 2 and coordinator.connected, timeout=5)
+    finally:
+        await coordinator.async_stop()

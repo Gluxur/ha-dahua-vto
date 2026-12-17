@@ -98,9 +98,14 @@ data:
 1. Remove the `sensor: - platform: dahua_vto` block from `configuration.yaml`.
 2. Install this integration over the old `custom_components/dahua_vto` folder
    (same domain), restart.
-3. Add the integration from the UI. The sensor keeps the id `sensor.dahua_vto`,
+3. If your YAML had a `unique_id:`, the old sensor is still in the entity
+   registry and holds `sensor.dahua_vto`: delete it under Settings → Entities
+   (it shows as *not provided*) before the next step.
+4. Add the integration from the UI. The sensor gets the id `sensor.dahua_vto`,
    so existing automations and service calls keep working.
 
+If your YAML used a custom `name:`, your automations reference
+`sensor.<that name>`: rename the new entity to that id, or update them.
 If the YAML block is left in place, an error in the log tells you to remove it.
 
 ## Limitations

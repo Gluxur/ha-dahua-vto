@@ -57,6 +57,7 @@ class FakeVTO:
         self.port = 0
         self._server: asyncio.Server | None = None
         self._writers: list[asyncio.StreamWriter] = []
+        self._tasks: set[asyncio.Task] = set()
 
     @property
     def methods(self) -> list[str]:
@@ -72,6 +73,10 @@ class FakeVTO:
     async def stop(self) -> None:
         """Stop the server and drop clients."""
         self.drop_connections()
+        for task in list(self._tasks):
+            task.cancel()
+        if self._tasks:
+            await asyncio.gather(*self._tasks, return_exceptions=True)
         if self._server is not None:
             self._server.close()
             await self._server.wait_closed()
@@ -123,7 +128,11 @@ class FakeVTO:
                 *_, length = struct.unpack(HEADER, header)
                 message = json.loads(await reader.readexactly(length))
                 self.received.append(message)
-                asyncio.get_running_loop().create_task(self._reply(writer, message))
+                task = asyncio.get_running_loop().create_task(
+                    self._reply(writer, message)
+                )
+                self._tasks.add(task)
+                task.add_done_callback(self._tasks.discard)
         except (asyncio.IncompleteReadError, ConnectionError):
             pass
         finally:

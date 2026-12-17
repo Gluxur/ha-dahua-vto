@@ -159,6 +159,13 @@ class DahuaVTOClient:
         except TimeoutError as err:
             await self.async_close()
             raise DahuaConnectionError("Timeout during login") from err
+        except asyncio.CancelledError:
+            # Never leave a half-open session (and its keepalive) behind.
+            await asyncio.shield(self.async_close())
+            raise
+        except Exception as err:
+            await self.async_close()
+            raise DahuaConnectionError(f"Unexpected login error: {err!r}") from err
 
         params = reply.get("params") or {}
         self.system_info = {

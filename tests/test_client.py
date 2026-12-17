@@ -277,3 +277,29 @@ async def test_close_after_refused_connection_returns(socket_enabled):
     async with asyncio.timeout(1):
         await client.async_close()
         await client.async_wait_closed()
+
+
+async def test_cancel_during_connect_closes_session(fake_vto):
+    async def slow_info(message):
+        await asyncio.sleep(5)
+        return {"result": True, "params": {}}
+
+    fake_vto.handlers["magicBox.getSystemInfo"] = slow_info
+    client = make_client(fake_vto)
+    task = asyncio.ensure_future(client.async_connect())
+    await wait_for(lambda: "magicBox.getSystemInfo" in fake_vto.methods)
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    assert not client.connected
+    assert client._keepalive_task is None
+    await wait_for(lambda: not fake_vto._writers, timeout=1)
+
+
+async def test_bad_keepalive_interval_raises_connection_error(fake_vto):
+    fake_vto.keep_alive_interval = "abc"
+    client = make_client(fake_vto)
+    with pytest.raises(DahuaConnectionError):
+        await client.async_connect()
+    assert not client.connected
+    await wait_for(lambda: not fake_vto._writers, timeout=1)

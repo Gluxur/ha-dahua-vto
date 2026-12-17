@@ -113,6 +113,10 @@ class DahuaVTOCoordinator:
                     log = _LOGGER.debug if warned else _LOGGER.warning
                     log("%s: %s, retry in %s s", self.entry.title, err, delay)
                     warned = True
+                except Exception:
+                    _LOGGER.exception(
+                        "%s: unexpected error, retry in %s s", self.entry.title, delay
+                    )
             _LOGGER.info("%s: reconnected", self.entry.title)
 
     @callback
