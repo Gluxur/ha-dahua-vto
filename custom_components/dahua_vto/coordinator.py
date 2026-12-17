@@ -3,13 +3,19 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Awaitable, Callable
 import contextlib
 import logging
+from typing import Any
 
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_PORT, CONF_USERNAME
 from homeassistant.core import HomeAssistant, callback
-from homeassistant.exceptions import ConfigEntryAuthFailed, ConfigEntryNotReady
+from homeassistant.exceptions import (
+    ConfigEntryAuthFailed,
+    ConfigEntryNotReady,
+    HomeAssistantError,
+)
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.dispatcher import async_dispatcher_send
 
@@ -138,4 +144,28 @@ class DahuaVTOCoordinator:
         self.fire_bus_event(event)
         async_dispatcher_send(
             self.hass, SIGNAL_EVENT.format(self.entry.entry_id), event
+        )
+
+    async def async_call(self, func: Callable[[DahuaVTOClient], Awaitable[Any]]) -> Any:
+        """Run a client call, mapping errors to HomeAssistantError."""
+        if not self.connected or self.client is None:
+            raise HomeAssistantError("not connected")
+        try:
+            return await func(self.client)
+        except TimeoutError as err:
+            raise HomeAssistantError("timeout") from err
+        except DahuaVTOError as err:
+            raise HomeAssistantError(str(err)) from err
+
+    async def async_open_door(
+        self, channel: int, short_number: str = "HA", timeout: float = 5
+    ) -> None:
+        """Open a door (channel starts at 1)."""
+        await self.async_call(
+            lambda client: client.async_instance_command(
+                "accessControl.openDoor",
+                {"channel": channel - 1},
+                {"DoorIndex": 0, "ShortNumber": short_number},
+                timeout,
+            )
         )

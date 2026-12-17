@@ -73,45 +73,79 @@
       }
     }
   },
-  "exceptions": {
-    "not_connected": {
-      "message": "non connecté"
-    },
-    "timeout": {
-      "message": "délai dépassé"
-    }
-  },
   "services": {
     "open_door": {
       "name": "Ouvrir la porte",
       "description": "Ouvre la porte via la platine.",
       "fields": {
-        "channel": {"name": "Canal", "description": "Canal de la porte, à partir de 1."},
-        "short_number": {"name": "Numéro court", "description": "Numéro court inscrit dans le journal de la platine."},
-        "timeout": {"name": "Délai", "description": "Délai en secondes."}
+        "channel": {
+          "name": "Canal",
+          "description": "Canal de la porte, à partir de 1."
+        },
+        "short_number": {
+          "name": "Numéro court",
+          "description": "Numéro court inscrit dans le journal de la platine."
+        },
+        "timeout": {
+          "name": "Délai",
+          "description": "Délai en secondes."
+        }
       }
     },
     "send_command": {
       "name": "Envoyer une commande",
       "description": "Envoie une commande DHIP brute et publie la réponse en event dahua_vto.",
       "fields": {
-        "method": {"name": "Méthode", "description": "Méthode DHIP, ou requête complète."},
-        "params": {"name": "Paramètres", "description": "Paramètres de la requête."},
-        "event": {"name": "Publier l'event", "description": "Publier la réponse en event dahua_vto."},
-        "tag": {"name": "Tag", "description": "Valeur recopiée dans l'event pour identifier la réponse."},
-        "timeout": {"name": "Délai", "description": "Délai en secondes."}
+        "method": {
+          "name": "Méthode",
+          "description": "Méthode DHIP, ou requête complète."
+        },
+        "params": {
+          "name": "Paramètres",
+          "description": "Paramètres de la requête."
+        },
+        "event": {
+          "name": "Publier l'event",
+          "description": "Publier la réponse en event dahua_vto."
+        },
+        "tag": {
+          "name": "Tag",
+          "description": "Valeur recopiée dans l'event pour identifier la réponse."
+        },
+        "timeout": {
+          "name": "Délai",
+          "description": "Délai en secondes."
+        }
       }
     },
     "send_instance_command": {
       "name": "Envoyer une commande d'instance",
       "description": "Crée une instance d'objet, appelle une méthode DHIP dessus, puis la détruit.",
       "fields": {
-        "method": {"name": "Méthode", "description": "Méthode DHIP."},
-        "instance_params": {"name": "Paramètres d'instance", "description": "Paramètres de factory.instance."},
-        "params": {"name": "Paramètres", "description": "Paramètres de la requête."},
-        "event": {"name": "Publier l'event", "description": "Publier la réponse en event dahua_vto."},
-        "tag": {"name": "Tag", "description": "Valeur recopiée dans l'event pour identifier la réponse."},
-        "timeout": {"name": "Délai", "description": "Délai en secondes."}
+        "method": {
+          "name": "Méthode",
+          "description": "Méthode DHIP."
+        },
+        "instance_params": {
+          "name": "Paramètres d'instance",
+          "description": "Paramètres de factory.instance."
+        },
+        "params": {
+          "name": "Paramètres",
+          "description": "Paramètres de la requête."
+        },
+        "event": {
+          "name": "Publier l'event",
+          "description": "Publier la réponse en event dahua_vto."
+        },
+        "tag": {
+          "name": "Tag",
+          "description": "Valeur recopiée dans l'event pour identifier la réponse."
+        },
+        "timeout": {
+          "name": "Délai",
+          "description": "Délai en secondes."
+        }
       }
     }
   }

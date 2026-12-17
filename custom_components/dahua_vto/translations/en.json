@@ -73,45 +73,79 @@
       }
     }
   },
-  "exceptions": {
-    "not_connected": {
-      "message": "not connected"
-    },
-    "timeout": {
-      "message": "timeout"
-    }
-  },
   "services": {
     "open_door": {
       "name": "Open door",
       "description": "Opens the door through the VTO.",
       "fields": {
-        "channel": {"name": "Channel", "description": "Door channel, starting at 1."},
-        "short_number": {"name": "Short number", "description": "Short number reported in the VTO log."},
-        "timeout": {"name": "Timeout", "description": "Timeout in seconds."}
+        "channel": {
+          "name": "Channel",
+          "description": "Door channel, starting at 1."
+        },
+        "short_number": {
+          "name": "Short number",
+          "description": "Short number reported in the VTO log."
+        },
+        "timeout": {
+          "name": "Timeout",
+          "description": "Timeout in seconds."
+        }
       }
     },
     "send_command": {
       "name": "Send command",
       "description": "Sends a raw DHIP command and fires the reply as a dahua_vto event.",
       "fields": {
-        "method": {"name": "Method", "description": "DHIP method, or a full request object."},
-        "params": {"name": "Parameters", "description": "Request parameters."},
-        "event": {"name": "Fire event", "description": "Fire the reply as a dahua_vto event."},
-        "tag": {"name": "Tag", "description": "Value copied into the event to identify the reply."},
-        "timeout": {"name": "Timeout", "description": "Timeout in seconds."}
+        "method": {
+          "name": "Method",
+          "description": "DHIP method, or a full request object."
+        },
+        "params": {
+          "name": "Parameters",
+          "description": "Request parameters."
+        },
+        "event": {
+          "name": "Fire event",
+          "description": "Fire the reply as a dahua_vto event."
+        },
+        "tag": {
+          "name": "Tag",
+          "description": "Value copied into the event to identify the reply."
+        },
+        "timeout": {
+          "name": "Timeout",
+          "description": "Timeout in seconds."
+        }
       }
     },
     "send_instance_command": {
       "name": "Send instance command",
       "description": "Creates an object instance, calls a DHIP method on it, then destroys it.",
       "fields": {
-        "method": {"name": "Method", "description": "DHIP method."},
-        "instance_params": {"name": "Instance parameters", "description": "Parameters for factory.instance."},
-        "params": {"name": "Parameters", "description": "Request parameters."},
-        "event": {"name": "Fire event", "description": "Fire the reply as a dahua_vto event."},
-        "tag": {"name": "Tag", "description": "Value copied into the event to identify the reply."},
-        "timeout": {"name": "Timeout", "description": "Timeout in seconds."}
+        "method": {
+          "name": "Method",
+          "description": "DHIP method."
+        },
+        "instance_params": {
+          "name": "Instance parameters",
+          "description": "Parameters for factory.instance."
+        },
+        "params": {
+          "name": "Parameters",
+          "description": "Request parameters."
+        },
+        "event": {
+          "name": "Fire event",
+          "description": "Fire the reply as a dahua_vto event."
+        },
+        "tag": {
+          "name": "Tag",
+          "description": "Value copied into the event to identify the reply."
+        },
+        "timeout": {
+          "name": "Timeout",
+          "description": "Timeout in seconds."
+        }
       }
     }
   }

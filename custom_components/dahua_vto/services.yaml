@@ -1,0 +1,92 @@
+open_door:
+  target:
+    entity:
+      integration: dahua_vto
+      domain: sensor
+  fields:
+    channel:
+      required: true
+      example: 1
+      selector:
+        number:
+          min: 1
+          max: 8
+          mode: box
+    short_number:
+      default: HA
+      example: HA
+      selector:
+        text:
+    timeout:
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 60
+          unit_of_measurement: s
+
+send_command:
+  target:
+    entity:
+      integration: dahua_vto
+      domain: sensor
+  fields:
+    method:
+      required: true
+      example: magicBox.getSystemInfo
+      selector:
+        object:
+    params:
+      example: '{"name": "CommGlobal"}'
+      selector:
+        object:
+    event:
+      default: true
+      selector:
+        boolean:
+    tag:
+      example: my_tag
+      selector:
+        object:
+    timeout:
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 60
+          unit_of_measurement: s
+
+send_instance_command:
+  target:
+    entity:
+      integration: dahua_vto
+      domain: sensor
+  fields:
+    method:
+      required: true
+      example: accessControl.openDoor
+      selector:
+        object:
+    instance_params:
+      example: '{"channel": 0}'
+      selector:
+        object:
+    params:
+      example: '{"DoorIndex": 0, "ShortNumber": "HA"}'
+      selector:
+        object:
+    event:
+      default: true
+      selector:
+        boolean:
+    tag:
+      example: my_tag
+      selector:
+        object:
+    timeout:
+      default: 5
+      selector:
+        number:
+          min: 1
+          max: 60
+          unit_of_measurement: s
